@@ -13,5 +13,8 @@ Python 3.xx
 `imagemagick`
 
 # [example_radionuclides.py](https://opendrift.github.io/gallery/example_radionuclides.html)
+## 輸入變數
+![image](https://user-images.githubusercontent.com/54256479/177686867-9b3f5258-ee67-4349-b515-142d2f6138ba.png)
+
 ## 參數調整  
 `o.set_config()`內的參數 
