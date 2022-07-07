@@ -1,4 +1,4 @@
-###### tags: `專案管理` `OpenDrift`
+###### tags: `OpenDrift`
 GitHub repository : [ja754969/Pacific-Opendrift](https://github.com/ja754969/Pacific-Opendrift)  
 
 ---
