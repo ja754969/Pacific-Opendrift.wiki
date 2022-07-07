@@ -12,4 +12,4 @@ Welcome to the Pacific-Opendrift wiki!
 3. 調整程式[example_radionuclides.py](https://opendrift.github.io/gallery/example_radionuclides.html)中的參數，符合研究目標所需的時空範圍。
 # Problems to fix
 1. OpenDrift的執行時間過長，需改編程式優化執行效率
-2. 
+2. 選擇施放點
