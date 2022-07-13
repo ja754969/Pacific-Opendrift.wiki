@@ -14,5 +14,5 @@ Welcome to the Pacific-Opendrift wiki!
 1. OpenDrift的執行時間過長，需改編程式優化執行效率
 2. 選擇施放點
 # 問題討論平台
-加入平台 : https://stackoverflow.com/c/ntou-mei-ers-lab
-平台網址 : https://stackoverflow.com/c/ntou-mei-ers-lab/questions
+加入平台 : https://stackoverflow.com/c/ntou-mei-ers-lab  
+平台網址 : https://stackoverflow.com/c/ntou-mei-ers-lab/questions  
