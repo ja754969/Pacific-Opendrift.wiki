@@ -1,4 +1,6 @@
 # 河川排放垃圾的起始點
+根據資料的經緯度網格點設定`o.seed_elements()`
+
 # 資料
 ## 流場
 ### 地轉流場 (x_sea_water_velocity, y_sea_water_velocity)
@@ -20,6 +22,7 @@ V_1 = permute(nc_varget(filename,'vgos'),[2 3 1]);
 %%
 save('CMEMS_output.mat','U_1','V_1','LAT','LON');
 ```
+## 海底地形
 ### 海底地形資料 (sea_floor_depth_below_sea_level)
 ```MATLAB=
 [ELEV_topo,LON_topo,LAT_topo] = m_etopo2([LON(1) LON(end) LAT(1) LAT(end)]);
