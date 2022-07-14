@@ -1,9 +1,9 @@
 # 河川排放垃圾的起始點
 # 資料
 ## 流場
-### 地轉流場
+### 地轉流場 (x_sea_water_velocity, y_sea_water_velocity)
 CMEMS :　https://resources.marine.copernicus.eu/product-detail/SEALEVEL_GLO_PHY_L4_MY_008_047/INFORMATION
-* Matlab 讀檔
+* Matlab 讀檔 : 
 **nc_to_mat.m**
 ```Matlab=
 clear;clc;close all
@@ -19,6 +19,10 @@ U_1 = permute(nc_varget(filename,'ugos'),[2 3 1]);
 V_1 = permute(nc_varget(filename,'vgos'),[2 3 1]);
 %%
 save('CMEMS_output.mat','U_1','V_1','LAT','LON');
+```
+### 海底地形資料 (sea_floor_depth_below_sea_level)
+```MATLAB=
+[ELEV_topo,LON_topo,LAT_topo] = m_etopo2([LON(1) LON(end) LAT(1) LAT(end)]);
 ```
 # References
 - Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.
