@@ -12,9 +12,47 @@ Python 3.xx
 `pykdtree`
 `imagemagick`
 
-# [example_radionuclides.py](https://opendrift.github.io/gallery/example_radionuclides.html)
-## 輸入變數
+# Opendrift
+## [example_radionuclides.py](https://opendrift.github.io/gallery/example_radionuclides.html)
+### 輸入變數
 ![image](https://user-images.githubusercontent.com/54256479/177686867-9b3f5258-ee67-4349-b515-142d2f6138ba.png)
 
-## 參數調整  
+## 運算參數調整  
+### o.set_config()
 `o.set_config()`內的參數 
+## 畫圖參數調整 
+### (method) animation: 
+(buffer: float = 0.2, corners: Any | None = None, filename: Any | None = None, compare: Any | None = None, background: Any | None = None, bgalpha: float = 0.5, vmin: Any | None = None, vmax: Any | None = None, drifter: Any | None = None, skip: int = 5, scale: int = 10, color: bool = False, clabel: Any | None = None, colorbar: bool = True, cmap: Any | None = None, density: bool = False, show_elements: bool = True, show_trajectories: bool = False, hide_landmask: bool = False, density_pixelsize_m: int = 1000, unitfactor: int = 1, lcs: Any | None = None, surface_only: bool = False, markersize: int = 20, legend: Any | None = None, legend_loc: str = 'best', fps: int = 10, lscale: Any | None = None, fast: bool = False) -> Any
+Animate last run.
+### (method) plot:
+(background: Any | None = None, buffer: float = 0.2, corners: Any | None = None, linecolor: Any | None = None, filename: Any | None = None, show: bool = True, vmin: Any | None = None, vmax: Any | None = None, compare: Any | None = None, cmap: str = 'jet', lvmin: Any | None = None, lvmax: Any | None = None, skip: int = 2, scale: int = 10, show_scalar: bool = True, contourlines: bool = False, trajectory_dict: Any | None = None, colorbar: bool = True, linewidth: int = 1, lcs: Any | None = None, show_particles: bool = True, density_pixelsize_m: int = 1000, surface_color: Any | None = None, submerged_color: Any | None = None, markersize: int = 20, title: str = 'auto', legend: bool = True, legend_loc: str = 'best', lscale: Any | None = None, fast: bool = False, hide_landmask: bool = False, **kwargs: Any) -> Any
+Basic built-in plotting function intended for developing/debugging.
+
+Plots trajectories of all particles. Positions marked with colored stars:
+
+green: all start positions
+red: deactivated particles
+blue: particles still active at end of simulation
+Requires availability of Cartopy.
+
+Arguments:
+    background: string, name of variable (standard_name) which will
+        be plotted as background of trajectories, provided that it can be read with one of the available readers.
+
+    buffer: float; spatial buffer of plot in degrees of
+        longitude/latitude around particle collection.
+
+    background: name of variable to be plotted as background field. Use two element list for vector fields, e.g. ['x_wind', 'y_wind']
+
+    vmin, vmax: minimum and maximum values for colors of background.
+
+    linecolor: name of variable to be used for coloring trajectories.
+
+    lvmin, lvmax: minimum and maximum values for colors of trajectories.
+
+    lscale (string): resolution of land feature ('c', 'l', 'i', 'h', 'f', 'auto'). default is 'auto'.
+
+    fast (bool): use some optimizations to speed up plotting at the cost of accuracy
+
+    :param hide_landmask: do not plot landmask (default False). See model_landmask_only_model for example usage.
+    :type hide_landmask: bool
