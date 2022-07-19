@@ -72,7 +72,16 @@ Animate last run.
 * contourlines: bool = False, 
 * trajectory_dict: Any | None = None, 
 * colorbar: bool = True, 
-* linewidth: int = 1, lcs: Any | None = None, show_particles: bool = True, density_pixelsize_m: int = 1000, surface_color: Any | None = None, submerged_color: Any | None = None, markersize: int = 20, title: str = 'auto', legend: bool = True, legend_loc: str = 'best', lscale: Any | None = None, fast: bool = False, hide_landmask: bool = False, **kwargs: Any) -> Any
+* linewidth: int = 1, 
+* lcs: Any | None = None, 
+* show_particles: bool = True, 
+* density_pixelsize_m: int = 1000, 
+* surface_color: Any | None = None, 
+* submerged_color: Any | None = None, 
+* markersize: int = 20, 
+* title: str = 'auto', 
+* legend: bool = True, 
+* legend_loc: str = 'best', lscale: Any | None = None, fast: bool = False, hide_landmask: bool = False, **kwargs: Any) -> Any
 Basic built-in plotting function intended for developing/debugging.
 
 Plots trajectories of all particles. Positions marked with colored stars:
