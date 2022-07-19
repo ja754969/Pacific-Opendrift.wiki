@@ -50,9 +50,9 @@ Python 3.xx
 * legend_loc: str = 'best', 
 * fps: int = 10, 
 * lscale: Any | None = None, 
-* fast: bool = False
-) -> Any
-Animate last run.
+* fast: bool = False  
+) -> Any  
+Animate last run.  
 ### (method) plot:
 * background: Any | None = None, 
 * buffer: float = 0.2, 
@@ -85,8 +85,8 @@ Animate last run.
 * lscale: Any | None = None, 
 * fast: bool = False, 
 * hide_landmask: bool = False, 
-* **kwargs: Any
-) -> Any
+* **kwargs: Any  
+) -> Any  
 Basic built-in plotting function intended for developing/debugging.
 
 Plots trajectories of all particles. Positions marked with colored stars:
