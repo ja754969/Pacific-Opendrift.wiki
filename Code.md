@@ -81,7 +81,12 @@ Animate last run.
 * markersize: int = 20, 
 * title: str = 'auto', 
 * legend: bool = True, 
-* legend_loc: str = 'best', lscale: Any | None = None, fast: bool = False, hide_landmask: bool = False, **kwargs: Any) -> Any
+* legend_loc: str = 'best', 
+* lscale: Any | None = None, 
+* fast: bool = False, 
+* hide_landmask: bool = False, 
+* **kwargs: Any
+) -> Any
 Basic built-in plotting function intended for developing/debugging.
 
 Plots trajectories of all particles. Positions marked with colored stars:
