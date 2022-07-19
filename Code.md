@@ -22,6 +22,7 @@ Python 3.xx
 `o.set_config()`內的參數 
 ## 畫圖參數調整 
 ### (method) animation: 
+(
 * buffer: float = 0.2, 
 * corners: Any | None = None, 
 * filename: Any | None = None, 
@@ -54,6 +55,7 @@ Python 3.xx
 ) -> Any  
 Animate last run.  
 ### (method) plot:
+(
 * background: Any | None = None, 
 * buffer: float = 0.2, 
 * corners: Any | None = None, 
