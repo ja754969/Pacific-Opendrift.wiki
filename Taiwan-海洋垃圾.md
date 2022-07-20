@@ -30,9 +30,13 @@ save('CMEMS_output.mat','U_1','V_1','LAT','LON');
 # 資料格式處理  
 * 將 `東西向流速 (U_1)`、`南北向流速 (V_1)`、`海底地形 (ELEV_topo)` 整合為一個nc檔
 * HYCOM 格式
+> * lon
+> * lat
+> * time
 > * sea_floor_depth_below_sea_level
 > * eastward_sea_water_velocity
 > * northward_sea_water_velocity
+* 經度網格資料必須由小到大排列，且數值介於-180到180之間 (不可超過180)
 
 # References
 - Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.
