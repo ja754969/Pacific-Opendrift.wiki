@@ -7,35 +7,36 @@
 MATLAB 2019x, 2020x, 2021x, 2022x
 ## Toolbox
 
-▨▨▨▨▨
+▨▨▨▨▨  
 ### 安裝[M_Map](https://www.eoas.ubc.ca/~rich/map.html)  
-#### Step 1 : 下載壓縮檔
+#### Step 1 : 下載壓縮檔 
 ![image](https://user-images.githubusercontent.com/54256479/179910385-a831bea4-ffe1-4405-a69b-384e31a41b5c.png)  
 
 - 下載`gzipped tar-file`
-#### Step 2 : 解壓縮
+#### Step 2 : 解壓縮 
 ![image](https://user-images.githubusercontent.com/54256479/179913073-c2e7a21b-f4de-4084-ab66-b99cb00447a6.png)  
 - 將M_Map資料夾放入 `C:/Program Files/MATLAB/R20xxx/toolbox` 目錄
 #### Step 3 : 設定路徑(Set Path)
-![image](https://user-images.githubusercontent.com/54256479/179915650-3b5699f5-f555-401f-9ace-acb076d89d0e.png)  
+![image](https://user-images.githubusercontent.com/54256479/179917366-15110677-e16b-472d-8fdb-e231de215c9c.png) 
+- Select "Set Path"  
 ![image](https://user-images.githubusercontent.com/54256479/179916864-bd1f1e81-b9e2-4134-aacc-dd8452fe5bb1.png)  
-- "Add folder" to the path
-▨▨▨▨▨
+- "Add folder" to the path  
+▨▨▨▨▨  
 ### 安裝 [GSHHS](https://www.ngdc.noaa.gov/mgg/shorelines/gshhs.html)(G) high-resolution coastline database  
 #### Step 1 : 下載壓縮檔
 ![註解 2022-07-20 143013](https://user-images.githubusercontent.com/54256479/179912983-90778617-afd9-4152-8ec7-bb96d63b7ec7.jpg)  
 - 下載`gshhg-bin-2.3.6.zip`
 #### Step 2 : 解壓縮 
 ![image](https://user-images.githubusercontent.com/54256479/179914119-55bf5255-7d57-43f2-8a62-de7591324f2c.png)  
-- 將`gshhg-bin-2.3.6.zip`解壓縮為資料夾`gshhg-bin-2.3.7`後，放入`C:/Program Files/MATLAB/R20xxx/toolbox/m_map` 目錄
-▨▨▨▨▨
+- 將`gshhg-bin-2.3.6.zip`解壓縮為資料夾`gshhg-bin-2.3.7`後，放入`C:/Program Files/MATLAB/R20xxx/toolbox/m_map` 目錄  
+▨▨▨▨▨  
 ### 安裝 [m_etopo2](https://www.eoas.ubc.ca/~rich/mapug.html#p9.3)  
 #### Step 1 : 下載壓縮檔
 ![註解 2022-07-20 144116](https://user-images.githubusercontent.com/54256479/179914653-6042a16d-4b67-47d4-bed8-a3bebb2d5c7e.jpg)  
-- 下載`etopo1_ice_g_i2.zip`
+- 下載`etopo1_ice_g_i2.zip`  
 #### Step 2 : 解壓縮 
 ![image](https://user-images.githubusercontent.com/54256479/179914945-23d12d86-7b82-425b-bb2b-74d3a4540cdf.png)  
-- 將`gshhg-bin-2.3.6.zip`解壓縮後，放入`C:/Program Files/MATLAB/R20xxx/toolbox/m_map/data/ETOPO1` 目錄
+- 將`gshhg-bin-2.3.6.zip`解壓縮後，放入`C:/Program Files/MATLAB/R20xxx/toolbox/m_map/data/ETOPO1` 目錄  
 
 
 
