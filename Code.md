@@ -1,7 +1,34 @@
 # 程式環境設定
-## Python 版本
+- Python : 執行[OpenDrift](https://opendrift.github.io/index.html#)，取得輸出結果，存為nc檔 (ex. example_output.nc)  
+- Matlab : 將example_output.nc的變數讀入MATLAB之後，分析與處理example_output.nc內的資訊
+---
+# MATLAB  
+## 版本  
+MATLAB 2019x, 2020x, 2021x, 2022x
+## Toolbox
+### 安裝[M_Map](https://www.eoas.ubc.ca/~rich/map.html)
+#### Step 1
+![image](https://user-images.githubusercontent.com/54256479/179910385-a831bea4-ffe1-4405-a69b-384e31a41b5c.png)
+下載`gzipped tar-file`
+#### Step 2 
+![image](https://user-images.githubusercontent.com/54256479/179911846-cfe42d39-44dd-4393-8bc3-d85c39949f68.png)
+將M_Map資料夾放入 `C:/Program Files/MATLAB/R20xxx/toolbox` 目錄
+
+### 安裝 [GSHHS](https://www.ngdc.noaa.gov/mgg/shorelines/gshhs.html)(G) high-resolution coastline database
+#### Step 1
+![image](https://user-images.githubusercontent.com/54256479/179912553-0ad51dbd-c96d-4e53-bdd0-a2f7f109f909.png)
+下載`gshhg-bin-2.3.6.zip`
+#### Step 2 
+### 安裝 [m_etopo2](https://www.eoas.ubc.ca/~rich/mapug.html#p9.3)
+
+#### Step 1
+#### Step 2 
+
+---
+# Python 
+## 版本  
 Python 3.xx
-## 安裝套件
+## 安裝套件  
 `numpy>=1.15.4`
 `scipy>=1.2.0`
 `matplotlib`
@@ -19,6 +46,8 @@ Python 3.xx
 
 ## 運算參數調整  
 ### o.set_config()
+
+
 `o.set_config()`內的參數 
 ## 畫圖參數調整 
 ### (method) animation: 
