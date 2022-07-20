@@ -27,6 +27,10 @@ save('CMEMS_output.mat','U_1','V_1','LAT','LON');
 ```MATLAB=
 [ELEV_topo,LON_topo,LAT_topo] = m_etopo2([LON(1) LON(end) LAT(1) LAT(end)]);
 ```
+# 資料格式處理  
+* 將 `東西向流速 (U_1)`、`南北向流速 (V_1)`、海底地形 (ELEV_topo)` 整合為一個nc檔
+HYCOM 格式
+
 # References
 - Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.
 - Strand K.O., Huserbråten M., Dagestad K.-F., Mauritzen C., Grøsvik B.E., Nogueira L.A., Melsom A., Röhrs J., Potential sources of marine plastic from survey beaches in the Arctic and Northeast Atlantic, Science of The Total Environment, Vol 790, 10, 2021, https://doi.org/10.1016/j.scitotenv.2021.148009  
