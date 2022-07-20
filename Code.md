@@ -9,7 +9,7 @@ MATLAB 2019x, 2020x, 2021x, 2022x
 1. 安裝[M_Map](https://www.eoas.ubc.ca/~rich/map.html)  
 2. 安裝 [GSHHS](https://www.ngdc.noaa.gov/mgg/shorelines/gshhs.html)(G) high-resolution coastline database  
 3. 安裝 [m_etopo2](https://www.eoas.ubc.ca/~rich/mapug.html#p9.3)  
-4. 設定路徑(Set Path)
+4. 設定路徑(Set Path)  
 ▨▨▨▨▨  
 ### 1. 安裝[M_Map](https://www.eoas.ubc.ca/~rich/map.html)  
 #### Step 1 : 下載壓縮檔 
