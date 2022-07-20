@@ -41,15 +41,8 @@ MATLAB 2019x, 2020x, 2021x, 2022x
 ### 設定路徑(Set Path)
 ![image](https://user-images.githubusercontent.com/54256479/179917366-15110677-e16b-472d-8fdb-e231de215c9c.png) 
 - Select "Set Path"  
-
-![image](https://user-images.githubusercontent.com/54256479/179916864-bd1f1e81-b9e2-4134-aacc-dd8452fe5bb1.png)  
-- "Add folder" to the path  for `m_map` 
-
-![image](https://user-images.githubusercontent.com/54256479/179918223-3722212a-ae83-4fea-806d-380627b3dd83.png)  
-- "Add folder" to the path  for `ETOPO1`  
-
-
-- "Add folder" to the path  for `gshhg-bin-2.3.7`
+![image](https://user-images.githubusercontent.com/54256479/179918949-dc91a0af-477b-4156-b859-417cae85a61f.png)  
+- "Add with Subfolder" to the path for `m_map`, `ETOPO1`, and `gshhg-bin-2.3.7`  
 
 ---
 # Python 
