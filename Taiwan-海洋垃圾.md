@@ -28,8 +28,11 @@ save('CMEMS_output.mat','U_1','V_1','LAT','LON');
 [ELEV_topo,LON_topo,LAT_topo] = m_etopo2([LON(1) LON(end) LAT(1) LAT(end)]);
 ```
 # 資料格式處理  
-* 將 `東西向流速 (U_1)`、`南北向流速 (V_1)`、海底地形 (ELEV_topo)` 整合為一個nc檔
+* 將 `東西向流速 (U_1)`、`南北向流速 (V_1)`、`海底地形 (ELEV_topo)` 整合為一個nc檔
 * HYCOM 格式
+** sea_floor_depth_below_sea_level
+** eastward_sea_water_velocity
+** northward_sea_water_velocity
 
 # References
 - Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.
