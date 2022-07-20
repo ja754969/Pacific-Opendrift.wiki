@@ -22,13 +22,14 @@ MATLAB 2019x, 2020x, 2021x, 2022x
 #### Step 2 
 ![image](https://user-images.githubusercontent.com/54256479/179914119-55bf5255-7d57-43f2-8a62-de7591324f2c.png)  
 將`gshhg-bin-2.3.6.zip`解壓縮為資料夾`gshhg-bin-2.3.7`後，放入`C:/Program Files/MATLAB/R20xxx/toolbox/m_map` 目錄
+
 ### 安裝 [m_etopo2](https://www.eoas.ubc.ca/~rich/mapug.html#p9.3)  
-
 #### Step 1
-![image](https://user-images.githubusercontent.com/54256479/179914473-3c4b281a-bfac-4f33-a7e8-b12336e28b7a.png)
-
+![註解 2022-07-20 144116](https://user-images.githubusercontent.com/54256479/179914653-6042a16d-4b67-47d4-bed8-a3bebb2d5c7e.jpg)  
+下載`etopo1_ice_g_i2.zip`
 #### Step 2 
-
+![image](https://user-images.githubusercontent.com/54256479/179914945-23d12d86-7b82-425b-bb2b-74d3a4540cdf.png)  
+將`gshhg-bin-2.3.6.zip`解壓縮後，放入`C:/Program Files/MATLAB/R20xxx/toolbox/m_map/data/ETOPO1` 目錄
 ---
 # Python 
 ## 版本  
