@@ -6,7 +6,10 @@
 ## 版本  
 MATLAB 2019x, 2020x, 2021x, 2022x
 ## Toolbox
-
+1. 安裝[M_Map](https://www.eoas.ubc.ca/~rich/map.html)  
+2. 安裝 [GSHHS](https://www.ngdc.noaa.gov/mgg/shorelines/gshhs.html)(G) high-resolution coastline database  
+3. 安裝 [m_etopo2](https://www.eoas.ubc.ca/~rich/mapug.html#p9.3)  
+4. 設定路徑(Set Path)
 ▨▨▨▨▨  
 ### 1. 安裝[M_Map](https://www.eoas.ubc.ca/~rich/map.html)  
 #### Step 1 : 下載壓縮檔 
@@ -38,7 +41,7 @@ MATLAB 2019x, 2020x, 2021x, 2022x
 ![image](https://user-images.githubusercontent.com/54256479/179914945-23d12d86-7b82-425b-bb2b-74d3a4540cdf.png)  
 - 將`gshhg-bin-2.3.6.zip`解壓縮後，放入`C:/Program Files/MATLAB/R20xxx/toolbox/m_map/data/ETOPO1` 目錄  
 
-### 設定路徑(Set Path)
+### 4. 設定路徑(Set Path)
 ![image](https://user-images.githubusercontent.com/54256479/179917366-15110677-e16b-472d-8fdb-e231de215c9c.png) 
 - Select "Set Path"  
 ![image](https://user-images.githubusercontent.com/54256479/179918949-dc91a0af-477b-4156-b859-417cae85a61f.png)  
