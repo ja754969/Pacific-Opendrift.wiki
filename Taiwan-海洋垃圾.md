@@ -4,7 +4,13 @@
 # 資料
 ## 流場
 ### 地轉流場 (x_sea_water_velocity, y_sea_water_velocity)
-CMEMS :　https://resources.marine.copernicus.eu/product-detail/SEALEVEL_GLO_PHY_L4_MY_008_047/INFORMATION
+#### CMEMS 
+下載 CMEMS :　https://resources.marine.copernicus.eu/product-download/SEALEVEL_GLO_PHY_L4_MY_008_047
+![image](https://user-images.githubusercontent.com/54256479/180588800-381d2987-c3a7-46ac-804b-ff057f6dd44f.png)
+![image](https://user-images.githubusercontent.com/54256479/180588821-5d7d119e-54c3-4e38-b6bc-d817127e018a.png)
+![image](https://user-images.githubusercontent.com/54256479/180588841-99af7166-3022-47d6-80ca-f0d0ef6bfe1b.png)
+![image](https://user-images.githubusercontent.com/54256479/180588853-c70ca4c9-7ca8-41ac-b102-b1515e43fb7b.png)
+
 * Matlab 讀檔 : 
 **nc_to_mat.m**
 ```Matlab=
