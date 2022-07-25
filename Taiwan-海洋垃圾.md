@@ -26,8 +26,6 @@ function [U_1,V_1,LAT,LON,time] = nc_to_mat(input_file_for_u,input_file_for_v,ou
     ncdisp(input_file_for_u)
     ncdisp(input_file_for_v)
     %%
-    % LAT = single(nc_varget(filename,'latitude'));
-    % LON = single(nc_varget(filename,'longitude'));
     LAT = nc_varget(input_file_for_u,'latitude');
     LON = nc_varget(input_file_for_u,'longitude');
     U_1 = permute(nc_varget(input_file_for_u,'ugos'),[2 3 1]);
@@ -38,23 +36,33 @@ function [U_1,V_1,LAT,LON,time] = nc_to_mat(input_file_for_u,input_file_for_v,ou
 end
 ```
 ## 海底地形
-需事先安裝
 ### 海底地形資料 (sea_floor_depth_below_sea_level)
 需先安裝[ETOPO2](https://github.com/ja754969/Pacific-Opendrift/wiki/Code#3-%E5%AE%89%E8%A3%9D-m_etopo2)加入Toolbox
 ```MATLAB=
 [ELEV_topo,LON_topo,LAT_topo] = m_etopo2([LON(1) LON(end) LAT(1) LAT(end)]);
 ```
+執行[topo_for_CMEMS.mat](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/nc_to_mat.m) (大約需執行一天可完成)  
 # 資料格式處理  
 * 將 `東西向流速 (U_1)`、`南北向流速 (V_1)`、`海底地形 (ELEV_topo)` 整合為一個nc檔
 * HYCOM 格式
 > * lon
 > * lat
 > * time
-> * sea_floor_depth_below_sea_level
-> * eastward_sea_water_velocity
-> * northward_sea_water_velocity
-* 經度網格資料必須由小到大排列，且數值介於-180到180之間 (不可超過180)
-
+> * sea_floor_depth_below_sea_level  
+> * eastward_sea_water_velocity  
+> * northward_sea_water_velocity  
+* 經度網格資料必須由小到大排列，且數值介於-180到180之間 (不可超過180)  
+## 執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/copy_CMEMS_rev.m)
+設定`timex`變數  
+```
+timex=datetime(2001,01,01):datetime(2001,06,30);  
+```  
+datetime(2001,01,01) : datetime(年,月,日)  
+* 使用地轉流的資料執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/copy_CMEMS_rev.m)  
+* 地轉流資料格式 (資料夾 : ./pre_process/data)
+> * 東西方向流速資料 : CMEMS_ADT_u-current_Xxx_to_Xxx_2xxx.nc
+> * 南北方向流速資料 : CMEMS_ADT_v-current_Xxx_to_Xxx_2xxx.nc
+## 
 # References
 - Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.
 - Strand K.O., Huserbråten M., Dagestad K.-F., Mauritzen C., Grøsvik B.E., Nogueira L.A., Melsom A., Röhrs J., Potential sources of marine plastic from survey beaches in the Arctic and Northeast Atlantic, Science of The Total Environment, Vol 790, 10, 2021, https://doi.org/10.1016/j.scitotenv.2021.148009  
