@@ -59,10 +59,60 @@ timex=datetime(2001,01,01):datetime(2001,06,30);
 ```  
 datetime(2001,01,01) : datetime(年,月,日)  
 * 使用地轉流的資料執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/copy_CMEMS_rev.m)  
+* 執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/copy_CMEMS_rev.m)時，每半年 (前半年 : 一(Jan)到六(Jun)月; 後半年 : 七(Jul)到十二(Dec)月) 執行一次。  
 * 地轉流資料格式 (資料夾 : ./pre_process/data)
-> * 東西方向流速資料 : CMEMS_ADT_u-current_Xxx_to_Xxx_2xxx.nc
-> * 南北方向流速資料 : CMEMS_ADT_v-current_Xxx_to_Xxx_2xxx.nc
-## 
+> * 東西方向流速資料 : CMEMS_ADT_u-current_Jan_to_Jun_2xxx.nc 或 CMEMS_ADT_u-current_Jul_to_Dec_2xxx.nc
+> * 南北方向流速資料 : CMEMS_ADT_v-current_Jan_to_Jun_2xxx.nc 或 CMEMS_ADT_v-current_Jul_to_Dec_2xxx.nc
+# 以Python使用[example_radionuclides_basic_for_surface.py](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/example_radionuclides_basic_for_surface.py)進行軌跡模擬
+## 基本參數設定
+### 設定起始點的時間
+```
+# SEEDING
+td=datetime(2000,6,1,0,0,0)
+time = datetime(td.year, td.month, td.day, 0)
+```
+### 設定起始點的座標 (經緯度)  
+```
+latseed= 25.03;   lonseed= 122.24
+```
+* latseed : 緯度 [-59.875 59.875]  
+* lonseed : 經度 [-179.875 179.875]  
+### 設定軌跡數量
+```
+ntraj=1 # number of trajectory
+```
+### 設定起始點的下放深度
+```
+iniz=np.linspace(0.,0.,ntraj) # seeding the radionuclides in the upper 0m (surface) 
+```
+* iniz=np.linspace(0.,0.,ntraj) : 下放深度為0m  
+### 設定起始點的下放可容許誤差範圍(radius)
+```
+o.seed_elements(lonseed, latseed, z=iniz, radius=0,number=ntraj,time=time)
+```
+* radius=0 : 起始點的下放可容許誤差範圍為 0m (每一個軌跡的起始點位置都相同)  
+### 設定執行參數
+```
+#%%
+# Running model (save to nc file)
+o.run(steps=360, time_step=timedelta(days=1), time_step_output=timedelta(days=1),outfile='example_radionuclides_output.nc')
+```
+* steps : 要模擬的時長 (以time_step為單位)
+* time_step : 每一筆資料之間的時間間隔  
+* time_step_output : 輸出的每一筆資料之間的時間間隔  
+* outfile : 輸出的nc檔檔案名稱  
+## 次要參數設定
+o.set_config() 內的所有參數，必須符合研究需求。  
+
+# 將模擬軌跡以MATLAB處理 : [read_output_nc.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/read_output_nc.m)
+```
+filename = 'example_radionuclides_output.nc';
+```
+讀取自[example_radionuclides_basic_for_surface.py](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/example_radionuclides_basic_for_surface.py)輸出的nc檔
+
+
+
+---
 # References
 - Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.
 - Strand K.O., Huserbråten M., Dagestad K.-F., Mauritzen C., Grøsvik B.E., Nogueira L.A., Melsom A., Röhrs J., Potential sources of marine plastic from survey beaches in the Arctic and Northeast Atlantic, Science of The Total Environment, Vol 790, 10, 2021, https://doi.org/10.1016/j.scitotenv.2021.148009  
