@@ -19,7 +19,7 @@
 ![image](https://user-images.githubusercontent.com/54256479/180588853-c70ca4c9-7ca8-41ac-b102-b1515e43fb7b.png)
 
 * Matlab 讀檔 : 
-**[nc_to_mat.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/nc_to_mat.m)**
+**[nc_to_mat.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/pre_process/nc_to_mat.m)**
 ```Matlab=
 function [U_1,V_1,LAT,LON,time] = nc_to_mat(input_file_for_u,input_file_for_v,output_file)
     %%
@@ -41,7 +41,7 @@ end
 ```MATLAB=
 [ELEV_topo,LON_topo,LAT_topo] = m_etopo2([LON(1) LON(end) LAT(1) LAT(end)]);
 ```
-執行[topo_for_CMEMS.mat](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/nc_to_mat.m) (大約需執行一天可完成)  
+執行[topo_for_CMEMS.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/pre_process/topo_for_CMEMS.m) (大約需執行一天可完成)  
 # 資料格式處理  
 * 將 `東西向流速 (U_1)`、`南北向流速 (V_1)`、`海底地形 (ELEV_topo)` 整合為一個nc檔
 * HYCOM 格式
@@ -52,18 +52,18 @@ end
 > * eastward_sea_water_velocity  
 > * northward_sea_water_velocity  
 * 經度網格資料必須由小到大排列，且數值介於-180到180之間 (不可超過180)  
-## 執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/copy_CMEMS_rev.m)
+## 執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/pre_process/copy_CMEMS_rev.m)
 設定`timex`變數  
 ```
 timex=datetime(2001,01,01):datetime(2001,06,30);  
 ```  
 datetime(2001,01,01) : datetime(年,月,日)  
-* 使用地轉流的資料執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/copy_CMEMS_rev.m)  
-* 執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/copy_CMEMS_rev.m)時，每半年 (前半年 : 一(Jan)到六(Jun)月; 後半年 : 七(Jul)到十二(Dec)月) 執行一次。  
-* 地轉流資料格式 (資料夾 : ./pre_process/data)
+* 使用地轉流的資料執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/pre_process/copy_CMEMS_rev.m)  
+* 執行[copy_CMEMS_rev.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/pre_process/copy_CMEMS_rev.m)時，每半年 (前半年 : 一(Jan)到六(Jun)月; 後半年 : 七(Jul)到十二(Dec)月) 執行一次。  
+* 地轉流資料格式 (資料夾 : `./pre_process/data`)
 > * 東西方向流速資料 : CMEMS_ADT_u-current_Jan_to_Jun_2xxx.nc 或 CMEMS_ADT_u-current_Jul_to_Dec_2xxx.nc
 > * 南北方向流速資料 : CMEMS_ADT_v-current_Jan_to_Jun_2xxx.nc 或 CMEMS_ADT_v-current_Jul_to_Dec_2xxx.nc
-# 以Python使用[example_radionuclides_basic_for_surface.py](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/example_radionuclides_basic_for_surface.py)進行軌跡模擬
+# 以Python使用[example_radionuclides_basic_for_surface.py](https://github.com/ja754969/Pacific-Opendrift/blob/master/example_radionuclides_basic_for_surface.py)進行軌跡模擬
 ## 基本參數設定
 ### 設定起始點的時間
 ```
@@ -104,11 +104,11 @@ o.run(steps=360, time_step=timedelta(days=1), time_step_output=timedelta(days=1)
 ## 次要參數設定
 o.set_config() 內的所有參數，必須符合研究需求。  
 
-# 將模擬軌跡以MATLAB處理 : [read_output_nc.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/read_output_nc.m)
+# 將模擬軌跡以MATLAB處理 : [read_output_nc.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/read_output_nc.m)
 ```
 filename = 'example_radionuclides_output.nc';
 ```
-讀取自[example_radionuclides_basic_for_surface.py](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/example_radionuclides_basic_for_surface.py)輸出的nc檔
+讀取自[example_radionuclides_basic_for_surface.py](https://github.com/ja754969/Pacific-Opendrift/blob/master/example_radionuclides_basic_for_surface.py)輸出的nc檔
 
 
 
