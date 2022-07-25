@@ -108,8 +108,8 @@ o.set_config() 內的所有參數，必須符合研究需求。
 ```
 filename = 'example_radionuclides_output.nc';
 ```
-讀取自[example_radionuclides_basic_for_surface.py](https://github.com/ja754969/Pacific-Opendrift/blob/master/example_radionuclides_basic_for_surface.py)輸出的nc檔
-
+* 讀取自[example_radionuclides_basic_for_surface.py](https://github.com/ja754969/Pacific-Opendrift/blob/master/example_radionuclides_basic_for_surface.py)輸出的nc檔
+* 執行[read_output_nc.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/read_output_nc.m)
 
 
 ---
