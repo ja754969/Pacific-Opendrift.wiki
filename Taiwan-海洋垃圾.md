@@ -19,24 +19,28 @@
 ![image](https://user-images.githubusercontent.com/54256479/180588853-c70ca4c9-7ca8-41ac-b102-b1515e43fb7b.png)
 
 * Matlab 讀檔 : 
-**nc_to_mat.m**
+**[nc_to_mat.m](https://github.com/ja754969/Pacific-Opendrift/blob/104e9cf63d8f6910a526d333dcde73cb9f56e971/pre_process/nc_to_mat.m)**
 ```Matlab=
-clear;clc;close all
-%%
-filename = './data/example.nc';
-ncdisp(filename)
-%%
-% LAT = single(nc_varget(filename,'latitude'));
-% LON = single(nc_varget(filename,'longitude'));
-LAT = nc_varget(filename,'latitude');
-LON = nc_varget(filename,'longitude');
-U_1 = permute(nc_varget(filename,'ugos'),[2 3 1]);
-V_1 = permute(nc_varget(filename,'vgos'),[2 3 1]);
-%%
-save('CMEMS_output.mat','U_1','V_1','LAT','LON');
+function [U_1,V_1,LAT,LON,time] = nc_to_mat(input_file_for_u,input_file_for_v,output_file)
+    %%
+    ncdisp(input_file_for_u)
+    ncdisp(input_file_for_v)
+    %%
+    % LAT = single(nc_varget(filename,'latitude'));
+    % LON = single(nc_varget(filename,'longitude'));
+    LAT = nc_varget(input_file_for_u,'latitude');
+    LON = nc_varget(input_file_for_u,'longitude');
+    U_1 = permute(nc_varget(input_file_for_u,'ugos'),[2 3 1]);
+    V_1 = permute(nc_varget(input_file_for_v,'vgos'),[2 3 1]);
+    time = days(nc_varget(input_file_for_v,'time'))+datetime(1950,01,01);
+    %%
+    save(['./data/nc_to_mat/' output_file],'U_1','V_1','LAT','LON','time');
+end
 ```
 ## 海底地形
+需事先安裝
 ### 海底地形資料 (sea_floor_depth_below_sea_level)
+需先安裝[ETOPO2](https://github.com/ja754969/Pacific-Opendrift/wiki/Code#3-%E5%AE%89%E8%A3%9D-m_etopo2)加入Toolbox
 ```MATLAB=
 [ELEV_topo,LON_topo,LAT_topo] = m_etopo2([LON(1) LON(end) LAT(1) LAT(end)]);
 ```
