@@ -8,7 +8,7 @@
 下載 CMEMS :　https://resources.marine.copernicus.eu/product-download/SEALEVEL_GLO_PHY_L4_MY_008_047
 * 選擇資料的空間範圍
 ![image](https://user-images.githubusercontent.com/54256479/180588800-381d2987-c3a7-46ac-804b-ff057f6dd44f.png)
-
+> * 經度選擇範圍必須介於-179.875到179.875之間，後續程式才可順利執行。  
 * 選擇資料的時間範圍
 ![image](https://user-images.githubusercontent.com/54256479/180588821-5d7d119e-54c3-4e38-b6bc-d817127e018a.png)
 
@@ -91,8 +91,8 @@ iniz=np.linspace(0.,0.,ntraj) # seeding the radionuclides in the upper 0m (surfa
 o.seed_elements(lonseed, latseed, z=iniz, radius=0,number=ntraj,time=time)
 ```
 * radius : 起始點的下放半徑範圍 (每一個軌跡的起始點位置都相同)  
-> * radius=0 : 起始點的下放半徑範圍為0m
-> * radius=1000 : 起始點的下放半徑範圍為1000m
+> * radius=0 : 起始點的下放半徑範圍為0m，如果radius=0，輸出檔案中每一個軌跡的經緯度起始點皆相同  
+> * radius=1000 : 起始點的下放半徑範圍為1000m，如果不是設定radius=0，輸出檔案中每一個軌跡的經緯度起始點皆不相同  
 ### 設定執行參數
 ```
 #%%
