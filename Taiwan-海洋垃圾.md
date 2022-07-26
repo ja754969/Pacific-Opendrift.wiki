@@ -86,7 +86,7 @@ ntraj=1 # number of trajectory
 iniz=np.linspace(0.,0.,ntraj) # seeding the radionuclides in the upper 0m (surface) 
 ```
 * iniz=np.linspace(0.,0.,ntraj) : 下放深度為0m  
-### 設定起始點的下放可容許誤差範圍(radius)
+### 設定起始點的下放半徑範圍(radius)
 ```
 o.seed_elements(lonseed, latseed, z=iniz, radius=0,number=ntraj,time=time)
 ```
