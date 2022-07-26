@@ -11,6 +11,6 @@
 
 
 # 相關文章  
-https://volcano.si.edu/volcano.cfm?vn=284130 
-https://www.newsweek.com/underwater-volcano-pumice-japan-waves-1643498   
-https://e-info.org.tw/node/233099  
+* https://volcano.si.edu/volcano.cfm?vn=284130   
+* https://www.newsweek.com/underwater-volcano-pumice-japan-waves-1643498    
+* https://e-info.org.tw/node/233099  
