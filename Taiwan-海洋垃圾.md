@@ -90,7 +90,9 @@ iniz=np.linspace(0.,0.,ntraj) # seeding the radionuclides in the upper 0m (surfa
 ```
 o.seed_elements(lonseed, latseed, z=iniz, radius=0,number=ntraj,time=time)
 ```
-* radius=0 : 起始點的下放可容許誤差範圍為 0m (每一個軌跡的起始點位置都相同)  
+* radius : 起始點的下放半徑範圍 (每一個軌跡的起始點位置都相同)  
+> * radius=0 : 起始點的下放半徑範圍為0m
+> * radius=1000 : 起始點的下放半徑範圍為1000m
 ### 設定執行參數
 ```
 #%%
