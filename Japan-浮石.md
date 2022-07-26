@@ -9,3 +9,4 @@
 
 # 相關文章  
 https://e-info.org.tw/node/233099  
+https://www.newsweek.com/underwater-volcano-pumice-japan-waves-1643498  
