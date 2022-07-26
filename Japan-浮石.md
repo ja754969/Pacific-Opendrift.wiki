@@ -1,6 +1,7 @@
-# 事件 : 小笠原火山爆發  
-- Eruptive Start Date : 2021 Aug 13 (https://volcano.si.edu/volcano.cfm?vn=284130)
+# 事件 : 小笠原群島的福徳岡ノ場海底火山(Fukutoku-Okanoba volcano)爆發  
+- Eruptive Start Date : 2021 Aug 13 [[Ref]](https://volcano.si.edu/volcano.cfm?vn=284130)
 * Fukutoku-Oka-no-ba is a submarine volcano located 5 km NE of the Japanese island of Minami-Ioto, about 1,300 km S of Tokyo. [[Ref]](https://volcano.si.edu/volcano.cfm?vn=284130)
+* Fukutoku-Okanoba is a submarine volcano located ~ 5 km NNE of Kita-Iwojima Island (uninhabited) in the Izu–Bonin arc, located ~ 1000 km south of Tokyo, Japan. [[Ref]](https://doi.org/10.1186/s40623-022-01587-5)
 # 參數設定規劃
 ## 物質成分
 二氧化矽
@@ -9,5 +10,6 @@
 
 
 # 相關文章  
+https://volcano.si.edu/volcano.cfm?vn=284130 
+https://www.newsweek.com/underwater-volcano-pumice-japan-waves-1643498   
 https://e-info.org.tw/node/233099  
-https://www.newsweek.com/underwater-volcano-pumice-japan-waves-1643498  
