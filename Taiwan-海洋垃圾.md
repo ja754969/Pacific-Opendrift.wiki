@@ -105,7 +105,7 @@ o.run(steps=360, time_step=timedelta(days=1), time_step_output=timedelta(days=1)
 * outfile : 輸出的nc檔檔案名稱  
 ## 次要參數設定
 o.set_config() 內的所有參數，必須符合研究需求。  
-
+https://opendrift.github.io/_modules/opendrift/models/basemodel.html#OpenDriftSimulation.set_config  
 # 將模擬軌跡以MATLAB處理 : [read_output_nc.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/read_output_nc.m)
 ```
 filename = 'example_radionuclides_output.nc';
