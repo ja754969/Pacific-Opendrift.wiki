@@ -302,13 +302,17 @@ opendrift/opendrift/models/basemodel.py [[Ref]](https://github.com/OpenDrift/ope
                 'level': self.CONFIG_LEVEL_ADVANCED
             },
 ```
-
+opendrift/opendrift/models/oceandrift.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/0e39ded3c17e724cf004383db85dd253ad1bd63a/opendrift/models/oceandrift.py#L26)
+(./envs/opendrift/Lib/site-packages/opendrift/models')
 ```
-seed:origin_marker                  [0] float min: None, max: None [None] An integer kept cons...  
-
+# Defining the oil element properties
 seed:wind_drift_factor              [0.02] float min: None, max: None [1] Elements at surface ...  
 seed:current_drift_factor           [1] float min: None, max: None [1] Elements are moved w...  
 seed:terminal_velocity              [0.0] float min: None, max: None [m/s] Terminal rise/sinkin...  
+```
+
+```
+seed:origin_marker                  [0] float min: None, max: None [None] An integer kept cons...  
 seed:diameter                       [0.0] float min: None, max: None [m] Seeding value of dia...  
 seed:neutral_buoyancy_salinity      [31.25] float min: None, max: None [[]] Seeding value of neu...  
 seed:density                        [2650.0] float min: None, max: None [kg/m^3] Seeding value of den...  
@@ -341,7 +345,7 @@ environment:fallback:conc3          [0.001] float min: None, max: None [None] Fa
 opendrift/opendrift/models/oceandrift.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/0e39ded3c17e724cf004383db85dd253ad1bd63a/opendrift/models/oceandrift.py#L117)
 (./envs/opendrift/Lib/site-packages/opendrift/models')
 ```
-'drift:vertical_advection': {'type': 'bool', 'default': True, 'description':
+            'drift:vertical_advection': {'type': 'bool', 'default': True, 'description':
                 'Advect elements with vertical component of ocean current.',
                 'level': self.CONFIG_LEVEL_BASIC},
             'drift:vertical_mixing': {'type': 'bool', 'default': False, 'level': self.CONFIG_LEVEL_BASIC,
@@ -391,7 +395,7 @@ opendrift/opendrift/models/oceandrift.py [[Ref]](https://github.com/OpenDrift/op
 opendrift/opendrift/models/radionuclides.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/5980f83f9ea53c57cda1ef2420726aa0a695e732/opendrift/models/radionuclides.py#L109)
 (./envs/opendrift/Lib/site-packages/opendrift/models')
 ```
-# TODO: descriptions and units must be added in config setting below [[Ref]](https://github.com/OpenDrift/opendrift/blob/5980f83f9ea53c57cda1ef2420726aa0a695e732/opendrift/models/radionuclides.py#L109)
+# TODO: descriptions and units must be added in config setting below 
             'radionuclide:transfer_setup': {'type': 'enum',
                 'enum': ['Sandnesfj_Al','Bokna_137Cs', '137Cs_rev', 'custom'], 'default': '137Cs_rev',
                 'level': self.CONFIG_LEVEL_ESSENTIAL, 'description': ''},
