@@ -1,4 +1,8 @@
 ###### tags: `OpenDrift`
+# 問題討論平台
+加入平台 : https://stackoverflow.com/c/ntou-mei-ers-lab  
+平台網址 : https://stackoverflow.com/c/ntou-mei-ers-lab/questions  
+
 # Links
 GitHub repository : [ja754969/Pacific-Opendrift](https://github.com/ja754969/Pacific-Opendrift)  
 Source of Opendrift : https://github.com/OpenDrift/opendrift  
