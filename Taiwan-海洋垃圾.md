@@ -1,5 +1,11 @@
-# 河川排放垃圾的起始點
+# Marine Debris
+## 河川排放垃圾的起始點
 根據資料的經緯度網格點設定`o.seed_elements()`
+## 垃圾基本參數
+- 直徑 (diameter) [m]
+- 重量 (mass) [kg]
+- 密度 (density) [kg/m3]
+- 
 
 # 資料
 ## 流場
