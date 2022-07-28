@@ -306,6 +306,25 @@ opendrift/opendrift/models/oceandrift.py [[Ref]](https://github.com/OpenDrift/op
 (./envs/opendrift/Lib/site-packages/opendrift/models')
 ```
 # Defining the oil element properties
+        ('wind_drift_factor', {'dtype': np.float32,
+                               'units': '1',
+            'description': 'Elements at surface are moved with this '
+                'fraction of the vind vector, in addition to currents '
+                'and Stokes drift',
+                               'default': 0.02}),
+        ('current_drift_factor', {'dtype': np.float32,
+                                  'units': '1',
+            'description': 'Elements are moved with this fraction of the '
+                            'current vector, in addition to currents '
+                            'and Stokes drift',
+                               'default': 1}),
+        ('terminal_velocity', {'dtype': np.float32,
+                               'units': 'm/s',
+            'description': 'Terminal rise/sinking velocity (buoyancy) '
+                'in the ocean column',
+                               'default': 0.})])
+```
+```
 seed:wind_drift_factor              [0.02] float min: None, max: None [1] Elements at surface ...  
 seed:current_drift_factor           [1] float min: None, max: None [1] Elements are moved w...  
 seed:terminal_velocity              [0.0] float min: None, max: None [m/s] Terminal rise/sinkin...  
