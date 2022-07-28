@@ -111,24 +111,199 @@ https://opendrift.github.io/_modules/opendrift/models/basemodel.html#OpenDriftSi
 ```
 o.list_configspec()
 ```
+opendrift/opendrift/models/basemodel.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/5980f83f9ea53c57cda1ef2420726aa0a695e732/opendrift/models/basemodel.py#L250)
+(./envs/opendrift/Lib/site-packages/opendrift/models')
 ```
-general:use_auto_landmask           [True] bool   A built-in GSHHG glo...  
-general:coastline_action            [stranding] enum  ['none', 'stranding', 'previous'] None means that obje...  
-general:time_step_minutes           [60] float min: 0.01, max: 1440 [minutes] Calculation time ste... 
-general:time_step_output_minutes    [None] float min: 1, max: 1440 [minutes] Output time step, i....  
-seed:ocean_only                     [True] bool   If True, elements se...  
-seed:number                         [1] int   min: 1, max: 100000000 [1] The number of elemen...  
-drift:max_age_seconds               [None] float min: 0, max: inf [seconds] Elements will be dea...  
-drift:advection_scheme              [euler] enum  ['euler', 'runge-kutta', 'runge-kutta4'] Numerical advection ...  
-drift:current_uncertainty           [0] float min: 0, max: 5 [m/s] Add gaussian perturb...  
-drift:current_uncertainty_uniform   [0] float min: 0, max: 5 [m/s] Add gaussian perturb...  
-drift:horizontal_diffusivity        [0] float min: 0, max: 100000 [m2/s] Add horizontal diffu...  
-drift:wind_uncertainty              [0] float min: 0, max: 5 [m/s] Add gaussian perturb...  
-drift:relative_wind                 [False] bool   If True, wind drift ...  
-drift:deactivate_north_of           [None] float min: -90, max: 90 [degrees] Elements are deactiv...  
-drift:deactivate_south_of           [None] float min: -90, max: 90 [degrees] Elements are deactiv...  
-drift:deactivate_east_of            [None] float min: -360, max: 360 [degrees] Elements are deactiv...  
-drift:deactivate_west_of            [None] float min: -360, max: 360 [degrees] Elements are deactiv...  
+# type, default, min, max, enum, important, value, units, description
+            'general:use_auto_landmask': {
+                'type':
+                'bool',
+                'default':
+                True,
+                'description':
+                'A built-in GSHHG global landmask is used if True, '
+                'otherwise landmask is taken from reader or fallback value.',
+                'level':
+                self.CONFIG_LEVEL_ADVANCED
+            },
+            'general:coastline_action': {
+                'type':
+                'enum',
+                'enum': ['none', 'stranding', 'previous'],
+                'default':
+                'stranding',
+                'level':
+                self.CONFIG_LEVEL_BASIC,
+                'description':
+                'None means that objects may also move over land. '
+                'stranding means that objects are deactivated if they hit land. '
+                'previous means that objects will move back to the previous location '
+                'if they hit land'
+            },
+            'general:time_step_minutes': {
+                'type':
+                'float',
+                'min':
+                .01,
+                'max':
+                1440,
+                'default':
+                60,
+                'units':
+                'minutes',
+                'level':
+                self.CONFIG_LEVEL_BASIC,
+                'description':
+                'Calculation time step used for the simulation. The output time step may '
+                'be equal or larger than this.'
+            },
+            'general:time_step_output_minutes': {
+                'type':
+                'float',
+                'min':
+                1,
+                'max':
+                1440,
+                'default':
+                None,
+                'units':
+                'minutes',
+                'level':
+                self.CONFIG_LEVEL_BASIC,
+                'description':
+                'Output time step, i.e. the interval at which output is saved. This must be larger than '
+                'the calculation time step, and be an integer multiple of this.'
+            },
+            'seed:ocean_only': {
+                'type':
+                'bool',
+                'default':
+                True,
+                'description':
+                'If True, elements seeded on land will be moved to the closest '
+                'position in ocean',
+                'level':
+                self.CONFIG_LEVEL_ADVANCED
+            },
+            'seed:number': {
+                'type': 'int',
+                'default': 1,
+                'min': 1,
+                'max': 100000000,
+                'units': 1,
+                'description': 'The number of elements for the simulation.',
+                'level': self.CONFIG_LEVEL_BASIC
+            },
+            'drift:max_age_seconds': {
+                'type': 'float',
+                'default': None,
+                'min': 0,
+                'max': np.inf,
+                'units': 'seconds',
+                'description':
+                'Elements will be deactivated when this age is reached',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+            'drift:advection_scheme': {
+                'type':
+                'enum',
+                'enum': ['euler', 'runge-kutta', 'runge-kutta4'],
+                'default':
+                'euler',
+                'level':
+                self.CONFIG_LEVEL_ADVANCED,
+                'description':
+                'Numerical advection scheme for ocean current advection'
+            },
+            'drift:current_uncertainty': {
+                'type': 'float',
+                'default': 0,
+                'min': 0,
+                'max': 5,
+                'units': 'm/s',
+                'description':
+                'Add gaussian perturbation with this standard deviation to current components at each time step',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+            'drift:current_uncertainty_uniform': {
+                'type': 'float',
+                'default': 0,
+                'min': 0,
+                'max': 5,
+                'units': 'm/s',
+                'description':
+                'Add gaussian perturbation with this standard deviation to current components at each time step',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+            'drift:horizontal_diffusivity': {
+                'type': 'float',
+                'default': 0,
+                'min': 0,
+                'max': 100000,
+                'units': 'm2/s',
+                'description': 'Add horizontal diffusivity (random walk)',
+                'level': self.CONFIG_LEVEL_BASIC
+            },
+            'drift:wind_uncertainty': {
+                'type': 'float',
+                'default': 0,
+                'min': 0,
+                'max': 5,
+                'units': 'm/s',
+                'description':
+                'Add gaussian perturbation with this standard deviation to wind components at each time step.',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+            'drift:relative_wind': {
+                'type': 'bool',
+                'default': False,
+                'description':
+                'If True, wind drift is calculated for absolute wind (wind vector minus ocean surface current vector).',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+            'drift:deactivate_north_of': {
+                'type': 'float',
+                'default': None,
+                'min': -90,
+                'max': 90,
+                'units': 'degrees',
+                'description':
+                'Elements are deactivated if the move further north than this limit',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+            'drift:deactivate_south_of': {
+                'type': 'float',
+                'default': None,
+                'min': -90,
+                'max': 90,
+                'units': 'degrees',
+                'description':
+                'Elements are deactivated if the move further south than this limit',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+            'drift:deactivate_east_of': {
+                'type': 'float',
+                'default': None,
+                'min': -360,
+                'max': 360,
+                'units': 'degrees',
+                'description':
+                'Elements are deactivated if the move further east than this limit',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+            'drift:deactivate_west_of': {
+                'type': 'float',
+                'default': None,
+                'min': -360,
+                'max': 360,
+                'units': 'degrees',
+                'description':
+                'Elements are deactivated if the move further west than this limit',
+                'level': self.CONFIG_LEVEL_ADVANCED
+            },
+```
+
+```
 seed:origin_marker                  [0] float min: None, max: None [None] An integer kept cons...  
 seed:z                              [0] float min: -10000, max: 0 [m] Depth below sea leve...  
 seed:wind_drift_factor              [0.02] float min: None, max: None [1] Elements at surface ...  
