@@ -111,6 +111,7 @@ https://opendrift.github.io/_modules/opendrift/models/basemodel.html#OpenDriftSi
 ```
 o.list_configspec()
 ```
+```
 general:use_auto_landmask           [True] bool   A built-in GSHHG glo...  
 general:coastline_action            [stranding] enum  ['none', 'stranding', 'previous'] None means that obje...  
 general:time_step_minutes           [60] float min: 0.01, max: 1440 [minutes] Calculation time ste... 
@@ -174,43 +175,109 @@ drift:tabularised_stokes_drift_fetch [25000] enum  ['5000', '25000', '50000'] Th
 general:seafloor_action             [lift_to_seafloor] enum  ['none', 'lift_to_seafloor', 'deactivate', 'previous'] "deactivate": elemen...  
 drift:truncate_ocean_model_below_m  [None] float min: 0, max: 10000 [m] Ocean model data are...  
 seed:seafloor                       [False] bool   Elements are seeded ...  
-radionuclide:transfer_setup         [custom] enum  ['Sandnesfj_Al', 'Bokna_137Cs', '137Cs_rev', 'custom'] ...  
-radionuclide:slowly_fraction        [False] bool   ...  
-radionuclide:irreversible_fraction  [False] bool   ...  
-radionuclide:dissolved_diameter     [0] float min: 0, max: 0.0001 [m] ...  
-radionuclide:particle_diameter      [5e-06] float min: 4.5e-07, max: 6.3e-05 [m] Mean particle diamet...  
-radionuclide:particle_diameter_uncertainty [1e-07] float min: 0, max: 0.0001 [m] Standard deviation o...  
-radionuclide:particlesize_distribution [normal] enum  ['normal', 'lognormal'] Distribution of part...  
-seed:LMM_fraction                   [0.1] float min: 0, max: 1 [1] Fraction of initial ...  
-seed:particle_fraction              [0.9] float min: 0, max: 1 [1] Fraction of initial ...  
-seed:total_release                  [100000000000.0] float min: 0, max: 1e+36 [Bq] Total release (Bq)...  
-radionuclide:species:LMM            [True] bool   Toggle LMM species...  
-radionuclide:species:LMMcation      [False] bool   ...  
-radionuclide:species:LMManion       [False] bool   ...  
-radionuclide:species:Colloid        [False] bool   ...  
-radionuclide:species:Humic_colloid  [False] bool   ...  
-radionuclide:species:Polymer        [False] bool   ...  
-radionuclide:species:Particle_reversible [True] bool   ...  
-radionuclide:species:Particle_slowly_reversible [False] bool   ...  
-radionuclide:species:Particle_irreversible [False] bool   ...  
-radionuclide:species:Sediment_reversible [True] bool   ...  
-radionuclide:species:Sediment_slowly_reversible [False] bool   ...  
-radionuclide:species:Sediment_irreversible [False] bool   ...  
-radionuclide:transformations:Kd     [2.0] float min: 0, max: 1000000000.0 [m3/kg] ...  
-radionuclide:transformations:Dc     [1.16e-05] float min: 0, max: 1000000.0 [] ...  
-radionuclide:transformations:slow_coeff [1.2e-07] float min: 0, max: 1000000.0 [] ...  
-radionuclide:sediment:sedmixdepth   [1] float min: 0, max: 100 [m] ...  
-radionuclide:sediment:sediment_density [2600] float min: 0, max: 10000 [kg/m3] ...  
-radionuclide:sediment:effective_fraction [0.9] float min: 0, max: 1 [] ...  
-radionuclide:sediment:corr_factor   [0.1] float min: 0, max: 10 [] ...  
-radionuclide:sediment:porosity      [0.6] float min: 0, max: 1 [] ...  
-radionuclide:sediment:layer_thick   [1] float min: 0, max: 100 [m] ...  
-radionuclide:sediment:desorption_depth [1] float min: 0, max: 100 [m] ...  
-radionuclide:sediment:desorption_depth_uncert [0.5] float min: 0, max: 100 [m] ...  
-radionuclide:sediment:resuspension_depth [1] float min: 0, max: 100 [m] ...  
-radionuclide:sediment:resuspension_depth_uncert [0.5] float min: 0, max: 100 [m] ...  
-radionuclide:sediment:resuspension_critvel [0.01] float min: 0, max: 1 [m/s] ...  
 
+# TODO: descriptions and units must be added in config setting below [[Ref]](https://github.com/OpenDrift/opendrift/blob/5980f83f9ea53c57cda1ef2420726aa0a695e732/opendrift/models/radionuclides.py#L109)
+            'radionuclide:transfer_setup': {'type': 'enum',
+                'enum': ['Sandnesfj_Al','Bokna_137Cs', '137Cs_rev', 'custom'], 'default': '137Cs_rev',
+                'level': self.CONFIG_LEVEL_ESSENTIAL, 'description': ''},
+            'radionuclide:slowly_fraction': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:irreversible_fraction': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:dissolved_diameter': {'type': 'float', 'default': 0,
+                'min': 0, 'max': 100e-6, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:particle_diameter': {'type': 'float', 'default': 5e-6,
+                'min': .45e-6, 'max': 63.e-6, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ESSENTIAL, 'description': 'Mean particle diameter. Determines the settling velocity.'},
+            'radionuclide:particle_diameter_uncertainty': {'type': 'float', 'default': 1e-7,
+                'min': 0, 'max': 100e-6, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ESSENTIAL, 'description': 'Standard deviation of particle size distribution.'},
+            'radionuclide:particlesize_distribution': {'type':'enum',
+                'enum': ['normal','lognormal'], 'default':'normal',
+                'level':self.CONFIG_LEVEL_ADVANCED, 
+                'description':'Distribution of particle diameter around a mean value at seeding, NB: not at sorption!'},
+            'seed:LMM_fraction': {'type': 'float','default': .1,
+                'min': 0, 'max': 1, 'units': '1',
+                'level': self.CONFIG_LEVEL_ESSENTIAL, 'description': 'Fraction of initial discharge released as LMM species'},
+            'seed:particle_fraction': {'type': 'float','default': 0.9,
+                'min': 0, 'max': 1, 'units': '1',
+                'level': self.CONFIG_LEVEL_ESSENTIAL, 'description': 'Fraction of initial discharge released as particle species'},
+            'seed:total_release': {'type': 'float','default': 100.e9,
+                'min': 0, 'max': 1e36, 'units': 'Bq',
+                'level': self.CONFIG_LEVEL_ESSENTIAL, 'description': 'Total release (Bq)'},
+
+            # Species
+            'radionuclide:species:LMM': {'type': 'bool', 'default': True,
+                'level': self.CONFIG_LEVEL_BASIC, 'description': 'Toggle LMM species'},
+            'radionuclide:species:LMMcation': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_BASIC, 'description': ''},
+            'radionuclide:species:LMManion': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_BASIC, 'description': ''},
+            'radionuclide:species:Colloid': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_BASIC, 'description': ''},
+            'radionuclide:species:Humic_colloid': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:species:Polymer': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:species:Particle_reversible': {'type': 'bool', 'default': True,
+                'level': self.CONFIG_LEVEL_BASIC, 'description': ''},
+            'radionuclide:species:Particle_slowly_reversible': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_BASIC, 'description': ''},
+            'radionuclide:species:Particle_irreversible': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:species:Sediment_reversible': {'type': 'bool', 'default': True,
+                'level': self.CONFIG_LEVEL_BASIC, 'description': ''},
+            'radionuclide:species:Sediment_slowly_reversible': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_BASIC, 'description': ''},
+            'radionuclide:species:Sediment_irreversible': {'type': 'bool', 'default': False,
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+
+            # Transformations
+            'radionuclide:transformations:Kd': {'type': 'float', 'default': 2.0,
+                'min': 0, 'max': 1e9, 'units': 'm3/kg',
+                'level': self.CONFIG_LEVEL_BASIC, 'description': ''},
+            'radionuclide:transformations:Dc': {'type': 'float', 'default': 1.16e-5,
+                'min': 0, 'max': 1e6, 'units': '',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:transformations:slow_coeff': {'type': 'float', 'default': 1.2e-7,
+                'min': 0, 'max': 1e6, 'units': '',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            # Sediment
+            'radionuclide:sediment:sedmixdepth': {'type': 'float', 'default': 1,
+                'min': 0, 'max': 100, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:sediment_density': {'type': 'float', 'default': 2600,
+                'min': 0, 'max': 10000, 'units': 'kg/m3',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:effective_fraction': {'type': 'float', 'default': 0.9,
+                'min': 0, 'max': 1, 'units': '',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:corr_factor': {'type': 'float', 'default': 0.1,
+                'min': 0, 'max': 10, 'units': '',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:porosity': {'type': 'float', 'default': 0.6,
+                'min': 0, 'max': 1, 'units': '',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:layer_thick': {'type': 'float', 'default': 1,
+                'min': 0, 'max': 100, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:desorption_depth': {'type': 'float', 'default': 1,
+                'min': 0, 'max': 100, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:desorption_depth_uncert': {'type': 'float', 'default': .5,
+                'min': 0, 'max': 100, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:resuspension_depth': {'type': 'float', 'default': 1,
+                'min': 0, 'max': 100, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:resuspension_depth_uncert': {'type': 'float', 'default': .5,
+                'min': 0, 'max': 100, 'units': 'm',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+            'radionuclide:sediment:resuspension_critvel': {'type': 'float', 'default': .01,
+                'min': 0, 'max': 1, 'units': 'm/s',
+                'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+```
 # 將模擬軌跡以MATLAB處理 : [read_output_nc.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/read_output_nc.m)
 ```
 filename = 'example_radionuclides_output.nc';
