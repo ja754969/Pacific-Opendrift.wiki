@@ -1,9 +1,9 @@
 ###### tags: `OpenDrift`
 GitHub repository : [ja754969/Pacific-Opendrift](https://github.com/ja754969/Pacific-Opendrift)  
-Source of Opendrift : https://github.com/OpenDrift/opendrift
+Source of Opendrift : https://github.com/OpenDrift/opendrift  
 
-Citation : https://github.com/OpenDrift/opendrift/wiki#citation
-If you have found OpenDrift useful for your study, please cite it as:
+Citation : https://github.com/OpenDrift/opendrift/wiki#citation  
+If you have found OpenDrift useful for your study, please cite it as: 
 
 [Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.](https://www.geosci-model-dev.net/11/1405/2018/gmd-11-1405-2018.pdf)
 
