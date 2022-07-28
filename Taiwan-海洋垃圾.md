@@ -369,7 +369,15 @@ environment:fallback:sea_floor_depth_below_sea_level [None] float min: 0, max: 1
 environment:constant:ocean_vertical_diffusivity [None] float min: 0, max: 1 [None] Use constant value f...  
 environment:fallback:ocean_vertical_diffusivity [0.0001] float min: 0, max: 1 [None] Fallback value for o...  
 ```
-
+opendrift/opendrift/models/radionuclides.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/e965d10a9cc21620ab181a1d9182aa214754c19a/opendrift/models/radionuclides.py#L74)
+(./envs/opendrift/Lib/site-packages/opendrift/models)
+```
+        'ocean_mixed_layer_thickness': {'fallback': 50},
+        'sea_water_temperature': {'fallback': 10, 'profiles': True},
+        'sea_water_salinity': {'fallback': 34, 'profiles': True},
+        'upward_sea_water_velocity': {'fallback': 0},
+        'conc3': {'fallback': 1.e-3},
+```
 ```
 environment:constant:ocean_mixed_layer_thickness [None] float min: None, max: None [None] Use constant value f...  
 environment:fallback:ocean_mixed_layer_thickness [50] float min: None, max: None [None] Fallback value for o...  
@@ -551,6 +559,10 @@ seed:density                        [2650.0] float min: None, max: None [kg/m^3]
 seed:specie                         [0] float min: None, max: None [] Seeding value of spe...  
 ```
 ```
+'seed:z': {'type': 'float', 'default': 0,
+                    'min': -10000, 'max': 0, 'units': 'm',
+                'description': 'Depth below sea level where elements are released. This depth is neglected if seafloor seeding is set selected.',
+                'level': self.CONFIG_LEVEL_ESSENTIAL},
 ```
 
 # 將模擬軌跡以MATLAB處理 : [read_output_nc.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/read_output_nc.m)
