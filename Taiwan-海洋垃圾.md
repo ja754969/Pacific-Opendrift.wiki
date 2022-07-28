@@ -104,10 +104,10 @@ o.run(steps=360, time_step=timedelta(days=1), time_step_output=timedelta(days=1)
 * time_step_output : 輸出的每一筆資料之間的時間間隔  
 * outfile : 輸出的nc檔檔案名稱  
 ## 次要參數設定
-o.set_config() 內的所有參數，必須符合研究需求。  
+### o.set_config() 內的所有參數，必須符合研究需求。  
 https://opendrift.github.io/_modules/opendrift/models/basemodel.html#OpenDriftSimulation.set_config  
 
-### o.set_config()參數列表
+#### o.set_config()參數列表
 ```
 o.list_configspec()
 ```
@@ -370,13 +370,7 @@ environment:constant:ocean_vertical_diffusivity [None] float min: 0, max: 1 [Non
 environment:fallback:ocean_vertical_diffusivity [0.0001] float min: 0, max: 1 [None] Fallback value for o...  
 ```
 
-
 ```
-seed:origin_marker                  [0] float min: None, max: None [None] An integer kept cons...  
-seed:diameter                       [0.0] float min: None, max: None [m] Seeding value of dia...  
-seed:neutral_buoyancy_salinity      [31.25] float min: None, max: None [[]] Seeding value of neu...  
-seed:density                        [2650.0] float min: None, max: None [kg/m^3] Seeding value of den...  
-seed:specie                         [0] float min: None, max: None [] Seeding value of spe...  
 environment:constant:ocean_mixed_layer_thickness [None] float min: None, max: None [None] Use constant value f...  
 environment:fallback:ocean_mixed_layer_thickness [50] float min: None, max: None [None] Fallback value for o...  
 environment:constant:sea_water_temperature [None] float min: None, max: None [None] Use constant value f...  
@@ -544,6 +538,21 @@ opendrift/opendrift/models/radionuclides.py [[Ref]](https://github.com/OpenDrift
                 'min': 0, 'max': 1, 'units': 'm/s',
                 'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
 ```
+### o.seed_elements()
+```
+o.seed_elements(lonseed, latseed, z=..., radius=..., number=..., time=..., density=..., neutral_buoyancy_salinity=...,
+                        wind_drift_factor=..., current_drift_factor=..., terminal_velocity=..., origin_marker=..., specie=...)
+```
+```
+seed:origin_marker                  [0] float min: None, max: None [None] An integer kept cons...  
+seed:diameter                       [0.0] float min: None, max: None [m] Seeding value of dia...  
+seed:neutral_buoyancy_salinity      [31.25] float min: None, max: None [[]] Seeding value of neu...  
+seed:density                        [2650.0] float min: None, max: None [kg/m^3] Seeding value of den...  
+seed:specie                         [0] float min: None, max: None [] Seeding value of spe...  
+```
+```
+```
+
 # 將模擬軌跡以MATLAB處理 : [read_output_nc.m](https://github.com/ja754969/Pacific-Opendrift/blob/master/read_output_nc.m)
 ```
 filename = 'example_radionuclides_output.nc';
