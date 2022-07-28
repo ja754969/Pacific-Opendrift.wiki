@@ -112,7 +112,7 @@ https://opendrift.github.io/_modules/opendrift/models/basemodel.html#OpenDriftSi
 o.list_configspec()
 ```
 opendrift/opendrift/models/basemodel.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/5980f83f9ea53c57cda1ef2420726aa0a695e732/opendrift/models/basemodel.py#L250)
-(./envs/opendrift/Lib/site-packages/opendrift/models')
+(./envs/opendrift/Lib/site-packages/opendrift/models)
 ```
 # type, default, min, max, enum, important, value, units, description
             'general:use_auto_landmask': {
@@ -303,7 +303,7 @@ opendrift/opendrift/models/basemodel.py [[Ref]](https://github.com/OpenDrift/ope
             },
 ```
 opendrift/opendrift/models/oceandrift.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/0e39ded3c17e724cf004383db85dd253ad1bd63a/opendrift/models/oceandrift.py#L26)
-(./envs/opendrift/Lib/site-packages/opendrift/models')
+(./envs/opendrift/Lib/site-packages/opendrift/models)
 ```
 # Defining the oil element properties
         ('wind_drift_factor', {'dtype': np.float32,
@@ -330,7 +330,7 @@ seed:current_drift_factor           [1] float min: None, max: None [1] Elements 
 seed:terminal_velocity              [0.0] float min: None, max: None [m/s] Terminal rise/sinkin...  
 ```
 opendrift/opendrift/readers/basereader/consts.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/ca2d28a4822eb5396965ff1b2412d39e59b4b2f6/opendrift/readers/basereader/consts.py#L2)
-(./envs/opendrift/Lib/site-packages/opendrift/readers/basereader')
+(./envs/opendrift/Lib/site-packages/opendrift/readers/basereader)
 ```
     'x_wind': {'valid_min': -50, 'valid_max': 50, 'units': 'm/s',
                'long_name': 'Component of wind along x-direction '
@@ -389,7 +389,7 @@ environment:constant:conc3          [None] float min: None, max: None [None] Use
 environment:fallback:conc3          [0.001] float min: None, max: None [None] Fallback value for c...  
 ```
 opendrift/opendrift/models/oceandrift.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/0e39ded3c17e724cf004383db85dd253ad1bd63a/opendrift/models/oceandrift.py#L117)
-(./envs/opendrift/Lib/site-packages/opendrift/models')
+(./envs/opendrift/Lib/site-packages/opendrift/models)
 ```
             'drift:vertical_advection': {'type': 'bool', 'default': True, 'description':
                 'Advect elements with vertical component of ocean current.',
@@ -439,7 +439,7 @@ opendrift/opendrift/models/oceandrift.py [[Ref]](https://github.com/OpenDrift/op
                 'level': self.CONFIG_LEVEL_ESSENTIAL},
 ```
 opendrift/opendrift/models/radionuclides.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/5980f83f9ea53c57cda1ef2420726aa0a695e732/opendrift/models/radionuclides.py#L109)
-(./envs/opendrift/Lib/site-packages/opendrift/models')
+(./envs/opendrift/Lib/site-packages/opendrift/models)
 ```
 # TODO: descriptions and units must be added in config setting below 
             'radionuclide:transfer_setup': {'type': 'enum',
