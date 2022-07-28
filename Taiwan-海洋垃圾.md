@@ -175,7 +175,10 @@ drift:tabularised_stokes_drift_fetch [25000] enum  ['5000', '25000', '50000'] Th
 general:seafloor_action             [lift_to_seafloor] enum  ['none', 'lift_to_seafloor', 'deactivate', 'previous'] "deactivate": elemen...  
 drift:truncate_ocean_model_below_m  [None] float min: 0, max: 10000 [m] Ocean model data are...  
 seed:seafloor                       [False] bool   Elements are seeded ...  
-
+```
+opendrift/opendrift/models/radionuclides.py [[Ref]](https://github.com/OpenDrift/opendrift/blob/5980f83f9ea53c57cda1ef2420726aa0a695e732/opendrift/models/radionuclides.py#L109)
+(./envs/opendrift/Lib/site-packages/opendrift/models')
+```
 # TODO: descriptions and units must be added in config setting below [[Ref]](https://github.com/OpenDrift/opendrift/blob/5980f83f9ea53c57cda1ef2420726aa0a695e732/opendrift/models/radionuclides.py#L109)
             'radionuclide:transfer_setup': {'type': 'enum',
                 'enum': ['Sandnesfj_Al','Bokna_137Cs', '137Cs_rev', 'custom'], 'default': '137Cs_rev',
@@ -243,6 +246,7 @@ seed:seafloor                       [False] bool   Elements are seeded ...
             'radionuclide:transformations:slow_coeff': {'type': 'float', 'default': 1.2e-7,
                 'min': 0, 'max': 1e6, 'units': '',
                 'level': self.CONFIG_LEVEL_ADVANCED, 'description': ''},
+
             # Sediment
             'radionuclide:sediment:sedmixdepth': {'type': 'float', 'default': 1,
                 'min': 0, 'max': 100, 'units': 'm',
