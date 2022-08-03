@@ -580,4 +580,12 @@ filename = 'example_radionuclides_output.nc';
 ---
 # References
 - Dagestad, K.-F., Röhrs, J., Breivik, Ø., and Ådlandsvik, B.: OpenDrift v1.0: a generic framework for trajectory modelling, Geosci. Model Dev., 11, 1405-1420, https://doi.org/10.5194/gmd-11-1405-2018, 2018.
-- Strand K.O., Huserbråten M., Dagestad K.-F., Mauritzen C., Grøsvik B.E., Nogueira L.A., Melsom A., Röhrs J., Potential sources of marine plastic from survey beaches in the Arctic and Northeast Atlantic, Science of The Total Environment, Vol 790, 10, 2021, https://doi.org/10.1016/j.scitotenv.2021.148009  
+- Strand K.O., Huserbråten M., Dagestad K.-F., Mauritzen C., Grøsvik B.E., Nogueira L.A., Melsom A., Röhrs J., Potential sources of marine plastic from survey beaches in the Arctic and Northeast Atlantic, Science of The Total Environment, Vol 790, 10, 2021, https://doi.org/10.1016/j.scitotenv.2021.148009
+> - Keywords: oceanic backtracking simulations, marine plastic
+> - Marine (macroscopic) litter is transported faster than microplastics, and in more diverse directions.
+- Van der Mheen, M., Pattiaratchi, C., Cosoli, S., & Wandres, M. (2020). Depth-dependent correction for wind-driven drift current in particle tracking applications. Frontiers in Marine Science, 7, 305.
+> - Keywords: particle tracking, surface drift, surface current vertical shear, wind-driven drift current, ocean surface drifters, high-frequency radar, Stokes drift  
+- Laxague, N. J., Özgökmen, T. M., Haus, B. K., Novelli, G., Shcherbina, A., Sutherland, P., ... & Molemaker, J. (2018). Observations of near‐surface current shear help describe oceanic oil and plastic transport. Geophysical Research Letters, 45(1), 245-249.
+> - Keywords: transport of debris
+
+
