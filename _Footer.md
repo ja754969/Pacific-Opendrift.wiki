@@ -8,6 +8,7 @@ GitHub repository : [ja754969/Pacific-Opendrift](https://github.com/ja754969/Pac
 Source of Opendrift : https://github.com/OpenDrift/opendrift  
 
 # Editions
+https://buttoned-launch-c45.notion.site/675603ca9f194e4aaec2a07cc1fc78bf
 ## version-1
 [報告初稿.docx](https://github.com/ja754969/Pacific-Opendrift/files/9459717/default.docx)
 ## version-2
