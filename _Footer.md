@@ -7,6 +7,12 @@
 GitHub repository : [ja754969/Pacific-Opendrift](https://github.com/ja754969/Pacific-Opendrift)  
 Source of Opendrift : https://github.com/OpenDrift/opendrift  
 
+# Editions
+## version-1
+[報告初稿.docx](https://github.com/ja754969/Pacific-Opendrift/files/9459717/default.docx)
+## version-2
+[報告初稿_advise_0831.docx](https://github.com/ja754969/Pacific-Opendrift/files/9459747/_advise_0831.docx)
+
 
 # Message from source 
 Citation : https://github.com/OpenDrift/opendrift/wiki#citation
