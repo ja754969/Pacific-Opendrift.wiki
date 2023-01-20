@@ -2,6 +2,7 @@
 ## 特性
 - 每年釋放一次
 - 釋放地點 : init_lat_37.125_lon_142.375
+![Fukushima_plant_water_release_2013-2016_all_1460days](https://user-images.githubusercontent.com/54256479/213641598-99cc4806-d0e3-404f-b23f-0f160f2357a0.png)
 
 # 新聞
 - Japan eyes delay of Fukushima plant water release  
