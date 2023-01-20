@@ -8,3 +8,6 @@
 - Japan eyes delay of Fukushima plant water release  
 By MARI YAMAGUCHI Associated Press 2023/01/13 17:00
 https://www.taiwannews.com.tw/en/news/4780150
+# 文字敘述
+2023/01/15
+日本預計在今年(2023年)春季與夏季開始分批釋放存放大約150噸的核廢水，
