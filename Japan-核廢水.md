@@ -11,3 +11,4 @@ https://www.taiwannews.com.tw/en/news/4780150
 # 文字敘述
 2023/01/15
 日本預計在今年(2023年)春季與夏季開始分批釋放存放大約150萬噸的核廢水進入太平洋，若每天批次釋放1000噸重的核廢料，大約需持續排放四年的時間才可將目前估計的所有核廢料移出日本，
+![Fukushima_plant_water_release_2013-2016_all_1460days_seq](https://user-images.githubusercontent.com/54256479/213827554-960d00aa-3c8f-49be-9aa0-4482ac8ef59e.gif)
