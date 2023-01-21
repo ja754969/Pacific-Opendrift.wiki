@@ -15,3 +15,4 @@ https://www.taiwannews.com.tw/en/news/4780150
 ![Fukushima_plant_water_release_2013-2016_all_1460days_seq](https://user-images.githubusercontent.com/54256479/213827554-960d00aa-3c8f-49be-9aa0-4482ac8ef59e.gif)
 ![Fukushima_plant_water_release_2013-2016_all_1460days_seq](https://user-images.githubusercontent.com/54256479/213828825-e867acfa-b4d5-49ff-bf4b-569d6873f24c.gif)
 
+![Fukushima_plant_water_release_2013-2014_all_1460days_seq1](https://user-images.githubusercontent.com/54256479/213841775-42e9d9fe-094d-4de2-929a-d6234ea08fa9.gif)
